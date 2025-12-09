@@ -1,0 +1,32 @@
+1. Which registers contain arguments to functions?
+Arguments are passed in registers a0 through a7.
+In the call printf("%d %d\n", f(8)+1, 13):
+- a0 holds the pointer to the format string.
+- a1 holds the value 12 (result of f(8)+1).
+- a2 holds the value 13.
+
+2. Where is the call to function f in the assembly code for main?
+There is no call instruction (jal/jalr) for f. The compiler has inlined the function f (and g) and calculated the result (12) at compile time.
+
+3. Where is the call to function g?
+There is no call instruction for g. It is also inlined.
+
+4. At what address is the function printf located?
+[CHECK YOUR call.asm] Look for the line "<printf>:". It is usually around address 0x600 (e.g., 0x0000000000000628).
+
+5. What value is in the register ra just after the jalr to printf in main?
+[CHECK YOUR call.asm] It is the address of the instruction immediately following the "auipc/jalr" pair for printf.
+For example, if jalr is at 0x34, ra will be 0x38.
+
+6. Run the following code... What is the output?
+He110 World
+(57616 in hex is e110. The integer i bytes are 72, 6c, 64, 00 which correspond to 'r', 'l', 'd', '\0' in ASCII).
+
+7. If RISC-V were big-endian...
+Set i = 0x726c6400.
+You do NOT need to change 57616 (values are abstract numbers, their internal representation changes but the value 57616 is constant).
+
+8. In the following code, what is going to be printed after 'y='?
+x=3 y=<garbage_value>
+Explanation:
+printf expects the second argument in register a2. Since we didn't provide a second argument, printf reads whatever random value happened to be in register a2 from previous computations.
